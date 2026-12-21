@@ -1,0 +1,24 @@
+{
+    "name": "devomo/statamic-laposta",
+    "description": "Laposta form connector for Statamic",
+    "require": {
+        "statamic/cms": "^6.44"
+    },
+    "autoload": {
+        "psr-4": {
+            "Devomo\\Laposta\\": "src/"
+        }
+    },
+    "extra": {
+        "statamic": {
+            "name": "Laposta",
+            "description": "Koppel Statamic-formulieren aan Laposta."
+        },
+        "laravel": {
+            "providers": ["Devomo\\Laposta\\ServiceProvider"]
+        }
+    },
+    "require-dev": {
+        "orchestra/testbench": "^11.0"
+    }
+}
