@@ -1,6 +1,6 @@
 <script setup>
 import { reactive, watch } from 'vue';
-import { ConnectionList, ConnectionRules, ConnectionSummary } from '@statamic/cms';
+import { ConnectionFields, ConnectionList, ConnectionRules, ConnectionSummary } from '@statamic/cms';
 import { Alert, Combobox, Description, Field } from '@statamic/cms/ui';
 
 const props = defineProps({
@@ -8,6 +8,8 @@ const props = defineProps({
     modelValue: Array,
     errors: Object,
     defaults: Object,
+    blueprint: Object,
+    meta: Object,
     lists: Array,
     options: Array,
     fieldsUrl: String,
@@ -58,6 +60,8 @@ function mapField(item, key, handle) {
         v-else
         :model-value="modelValue"
         :defaults="defaults"
+        :blueprint="blueprint"
+        :meta="meta"
         :errors="errors"
         name="laposta-connection"
         add-label="Connectie toevoegen"
@@ -66,30 +70,34 @@ function mapField(item, key, handle) {
         @update:model-value="$emit('update:modelValue', $event)"
     >
         <template #header="{ item }">
-            <ConnectionSummary :conditions="item.conditions"
-                :fallback="lists.find(list => list.value === item.list)?.label || 'Laposta'" />
+            <div class="min-w-0 overflow-hidden">
+                <ConnectionSummary :conditions="item.conditions"
+                    :fallback="lists.find(list => list.value === item.list)?.label || 'Laposta'" />
+            </div>
         </template>
         <template #default="{ item, errors }">
             <ConnectionRules v-model:conditions="item.conditions" always-label="Altijd aanmelden" if-label="Aanmelden als">
                 <template #then>
-                    <div class="flex flex-col gap-4">
-                        <Field label="Laposta-lijst" required :errors="errors.list"
-                            instructions="Bij een andere lijst vervallen de veldkoppelingen.">
-                            <Combobox :model-value="item.list" :options="lists" searchable
-                                placeholder="Kies een lijst" @update:model-value="choose(item, $event)" />
-                        </Field>
-                        <Alert v-if="failures[item.list]">{{ failures[item.list] }}</Alert>
-                        <Description v-else-if="item.list && !fields[item.list]">Velden laden…</Description>
-                        <template v-else-if="item.list">
-                            <Field v-for="field in fields[item.list]" :key="item.list + field.key"
-                                :label="field.label" :required="field.required" :errors="errors['mapping.' + field.key]">
-                                <Combobox :model-value="item.mapping[field.key]" :options="options"
-                                    searchable clearable placeholder="Kies een formulierveld"
-                                    @update:model-value="mapField(item, field.key, $event)" />
+                    <ConnectionFields bordered>
+                        <div class="flex flex-col gap-6">
+                            <Field label="Laposta-lijst" required :errors="errors.list"
+                                instructions="Bij een andere lijst vervallen de veldkoppelingen.">
+                                <Combobox :model-value="item.list" :options="lists" searchable
+                                    placeholder="Kies een lijst" @update:model-value="choose(item, $event)" />
                             </Field>
-                            <Alert v-if="errors.mapping">{{ errors.mapping.join(' ') }}</Alert>
-                        </template>
-                    </div>
+                            <Alert v-if="failures[item.list]">{{ failures[item.list] }}</Alert>
+                            <Description v-else-if="item.list && !fields[item.list]">Velden laden…</Description>
+                            <template v-else-if="item.list">
+                                <Field v-for="field in fields[item.list]" :key="item.list + field.key"
+                                    :label="field.label" :required="field.required" :errors="errors['mapping.' + field.key]">
+                                    <Combobox :model-value="item.mapping[field.key]" :options="options"
+                                        searchable clearable placeholder="Kies een formulierveld"
+                                        @update:model-value="mapField(item, field.key, $event)" />
+                                </Field>
+                                <Alert v-if="errors.mapping">{{ errors.mapping.join(' ') }}</Alert>
+                            </template>
+                        </div>
+                    </ConnectionFields>
                 </template>
             </ConnectionRules>
         </template>
