@@ -14,5 +14,4 @@ composer require wiegertschouten/statamic-laposta
 
 Set `LAPOSTA_API_KEY` in your `.env` file. In the Control Panel, open a form and choose **Connect → Laposta → Add connection**.
 
-> [!NOTE]
-> This add-on is not affiliated with Laposta.
+*This add-on is not affiliated with Laposta.*
