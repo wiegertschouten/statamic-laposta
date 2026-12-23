@@ -1,6 +1,6 @@
 <?php
 
-namespace Devomo\Laposta;
+namespace WiegertSchouten\Laposta;
 
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
@@ -47,7 +47,7 @@ class LapostaClient
     {
         $key = config('statamic-laposta.api_key');
         if (blank($key)) {
-            throw new RuntimeException('Stel LAPOSTA_API_KEY in via .env.', 401);
+            throw new RuntimeException(__('statamic-laposta::messages.key'), 401);
         }
 
         $http = Http::baseUrl('https://api.laposta.nl/v2')
@@ -59,15 +59,15 @@ class LapostaClient
                 ? $http->post($resource, $params)
                 : $http->get($resource, $params);
         } catch (ConnectionException) {
-            throw new RuntimeException('Laposta is tijdelijk niet bereikbaar.');
+            throw new RuntimeException(__('statamic-laposta::messages.unavailable'));
         }
 
         // Never include member data or credentials in queue logs or CP errors.
         if (! $response->successful() || ! is_array($response->json($resource === 'member' ? 'member' : 'data'))) {
             $message = match ($response->status()) {
-                401, 403 => 'Controleer de Laposta API-key en toegangsrechten.',
-                429 => 'Te veel aanvragen bij Laposta. Probeer het later opnieuw.',
-                default => 'Laposta kon de aanvraag niet verwerken (HTTP '.$response->status().').',
+                401, 403 => __('statamic-laposta::messages.credentials'),
+                429 => __('statamic-laposta::messages.limit'),
+                default => __('statamic-laposta::messages.request', ['status' => $response->status()]),
             };
             throw new RuntimeException($message, $response->status());
         }

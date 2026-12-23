@@ -14,6 +14,7 @@ const props = defineProps({
     options: Array,
     fieldsUrl: String,
     message: String,
+    labels: Object,
 });
 defineEmits(['update:modelValue']);
 
@@ -37,7 +38,7 @@ async function loadFields(list) {
         if (!response.ok) throw new Error();
         fields[list] = await response.json();
     } catch {
-        failures[list] = 'De velden konden niet worden geladen. Vernieuw de pagina en controleer de lijst.';
+        failures[list] = props.labels.failed;
     }
 }
 
@@ -55,7 +56,7 @@ function mapField(item, key, handle) {
 
 <template>
     <Alert v-if="message">{{ message }}</Alert>
-    <Alert v-else-if="!lists.length">Er zijn geen lijsten beschikbaar in Laposta.</Alert>
+    <Alert v-else-if="!lists.length">{{ labels.empty }}</Alert>
     <ConnectionList
         v-else
         :model-value="modelValue"
@@ -64,9 +65,9 @@ function mapField(item, key, handle) {
         :meta="meta"
         :errors="errors"
         name="laposta-connection"
-        add-label="Connectie toevoegen"
-        delete-heading="Connectie verwijderen?"
-        delete-description="Nieuwe inzendingen worden dan niet meer naar deze lijst gestuurd."
+        :add-label="labels.add"
+        :delete-heading="labels.delete"
+        :delete-description="labels.confirm"
         @update:model-value="$emit('update:modelValue', $event)"
     >
         <template #header="{ item }">
@@ -76,22 +77,22 @@ function mapField(item, key, handle) {
             </div>
         </template>
         <template #default="{ item, errors }">
-            <ConnectionRules v-model:conditions="item.conditions" always-label="Altijd aanmelden" if-label="Aanmelden als">
+            <ConnectionRules v-model:conditions="item.conditions" :always-label="labels.always" :if-label="labels.conditional">
                 <template #then>
                     <ConnectionFields bordered>
                         <div class="flex flex-col gap-6">
-                            <Field label="Laposta-lijst" required :errors="errors.list"
-                                instructions="Bij een andere lijst vervallen de veldkoppelingen.">
+                            <Field :label="labels.list" required :errors="errors.list"
+                                :instructions="labels.reset">
                                 <Combobox :model-value="item.list" :options="lists" searchable
-                                    placeholder="Kies een lijst" @update:model-value="choose(item, $event)" />
+                                    :placeholder="labels.choose_list" @update:model-value="choose(item, $event)" />
                             </Field>
                             <Alert v-if="failures[item.list]">{{ failures[item.list] }}</Alert>
-                            <Description v-else-if="item.list && !fields[item.list]">Velden laden…</Description>
+                            <Description v-else-if="item.list && !fields[item.list]">{{ labels.loading }}</Description>
                             <template v-else-if="item.list">
                                 <Field v-for="field in fields[item.list]" :key="item.list + field.key"
                                     :label="field.label" :required="field.required" :errors="errors['mapping.' + field.key]">
                                     <Combobox :model-value="item.mapping[field.key]" :options="options"
-                                        searchable clearable placeholder="Kies een formulierveld"
+                                        searchable clearable :placeholder="labels.choose_field"
                                         @update:model-value="mapField(item, field.key, $event)" />
                                 </Field>
                                 <Alert v-if="errors.mapping">{{ errors.mapping.join(' ') }}</Alert>

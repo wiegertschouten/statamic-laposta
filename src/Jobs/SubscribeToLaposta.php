@@ -1,8 +1,8 @@
 <?php
 
-namespace Devomo\Laposta\Jobs;
+namespace WiegertSchouten\Laposta\Jobs;
 
-use Devomo\Laposta\LapostaClient;
+use WiegertSchouten\Laposta\LapostaClient;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use RuntimeException;

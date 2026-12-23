@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'add' => 'Add connection',
+    'delete' => 'Delete connection?',
+    'confirm' => 'New submissions will no longer be sent to this list.',
+    'always' => 'Always subscribe',
+    'conditional' => 'Subscribe if',
+    'list' => 'Laposta list',
+    'reset' => 'Changing the list clears the field mappings.',
+    'choose_list' => 'Choose a list',
+    'loading' => 'Loading fields…',
+    'choose_field' => 'Choose a form field',
+    'empty' => 'No lists are available in Laposta.',
+    'failed' => 'Could not load the fields. Refresh the page and check the list.',
+    'description' => 'Add contacts to a Laposta list.',
+    'email' => 'Map the email address.',
+    'mapping' => 'Check the field mappings for this list.',
+    'required' => 'Map the required field :field.',
+    'key' => 'Set LAPOSTA_API_KEY in your .env file.',
+    'unavailable' => 'Laposta is temporarily unavailable.',
+    'credentials' => 'Check your Laposta API key and permissions.',
+    'limit' => 'Too many requests to Laposta. Try again later.',
+    'request' => 'Laposta could not process the request (HTTP :status).',
+];

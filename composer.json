@@ -1,21 +1,23 @@
 {
-    "name": "devomo/statamic-laposta",
+    "name": "wiegertschouten/statamic-laposta",
     "description": "Laposta form connector for Statamic",
+    "license": "MIT",
+    "authors": [{"name": "Wiegert Schouten", "homepage": "https://github.com/wiegertschouten"}],
     "require": {
         "statamic/cms": "^6.44"
     },
     "autoload": {
         "psr-4": {
-            "Devomo\\Laposta\\": "src/"
+            "WiegertSchouten\\Laposta\\": "src/"
         }
     },
     "extra": {
         "statamic": {
             "name": "Laposta",
-            "description": "Koppel Statamic-formulieren aan Laposta."
+            "description": "Connect Statamic forms to Laposta."
         },
         "laravel": {
-            "providers": ["Devomo\\Laposta\\ServiceProvider"]
+            "providers": ["WiegertSchouten\\Laposta\\ServiceProvider"]
         }
     },
     "require-dev": {

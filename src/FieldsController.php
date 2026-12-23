@@ -1,6 +1,6 @@
 <?php
 
-namespace Devomo\Laposta;
+namespace WiegertSchouten\Laposta;
 
 use RuntimeException;
 

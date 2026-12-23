@@ -1,9 +1,9 @@
 <?php
 
-namespace Devomo\Laposta\Tests;
+namespace WiegertSchouten\Laposta\Tests;
 
-use Devomo\Laposta\LapostaClient;
-use Devomo\Laposta\ServiceProvider;
+use WiegertSchouten\Laposta\LapostaClient;
+use WiegertSchouten\Laposta\ServiceProvider;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 use Statamic\Facades\Form;
@@ -13,6 +13,17 @@ use Statamic\Testing\AddonTestCase;
 class LapostaTest extends AddonTestCase
 {
     protected string $addonServiceProvider = ServiceProvider::class;
+
+    public function test_connector_uses_english_and_dutch_translations(): void
+    {
+        $connector = $this->connector();
+        app()->setLocale('en');
+        $this->assertSame('Add contacts to a Laposta list.', $connector->description());
+        app()->setLocale('nl');
+        $this->assertSame('Voeg relaties toe aan een lijst in Laposta.', $connector->description());
+        $this->assertSame(array_keys(__('statamic-laposta::messages', [], 'en')), array_keys(__('statamic-laposta::messages')));
+    }
+
 
     protected function setUp(): void
     {

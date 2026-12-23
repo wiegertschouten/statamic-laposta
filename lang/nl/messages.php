@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'add' => 'Connectie toevoegen',
+    'delete' => 'Connectie verwijderen?',
+    'confirm' => 'Nieuwe inzendingen worden dan niet meer naar deze lijst gestuurd.',
+    'always' => 'Altijd aanmelden',
+    'conditional' => 'Aanmelden als',
+    'list' => 'Laposta-lijst',
+    'reset' => 'Bij een andere lijst vervallen de veldkoppelingen.',
+    'choose_list' => 'Kies een lijst',
+    'loading' => 'Velden laden…',
+    'choose_field' => 'Kies een formulierveld',
+    'empty' => 'Er zijn geen lijsten beschikbaar in Laposta.',
+    'failed' => 'De velden konden niet worden geladen. Vernieuw de pagina en controleer de lijst.',
+    'description' => 'Voeg relaties toe aan een lijst in Laposta.',
+    'email' => 'Koppel het e-mailadres.',
+    'mapping' => 'Controleer de koppelingen voor deze lijst.',
+    'required' => 'Koppel het verplichte veld :field.',
+    'key' => 'Stel LAPOSTA_API_KEY in via .env.',
+    'unavailable' => 'Laposta is tijdelijk niet bereikbaar.',
+    'credentials' => 'Controleer de Laposta API-key en toegangsrechten.',
+    'limit' => 'Te veel aanvragen bij Laposta. Probeer het later opnieuw.',
+    'request' => 'Laposta kon de aanvraag niet verwerken (HTTP :status).',
+];

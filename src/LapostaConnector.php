@@ -1,8 +1,8 @@
 <?php
 
-namespace Devomo\Laposta;
+namespace WiegertSchouten\Laposta;
 
-use Devomo\Laposta\Jobs\SubscribeToLaposta;
+use WiegertSchouten\Laposta\Jobs\SubscribeToLaposta;
 use Illuminate\Routing\Router;
 use Illuminate\Validation\Rule;
 use RuntimeException;
@@ -15,9 +15,12 @@ class LapostaConnector extends Connector
 {
     protected static $title = 'Laposta';
 
-    protected $developer = 'Devomo';
+    protected $developer = 'Wiegert Schouten';
 
-    protected $description = 'Voeg relaties toe aan een lijst in Laposta.';
+    public function description(): ?string
+    {
+        return __('statamic-laposta::messages.description');
+    }
 
     public function icon(): string
     {
@@ -52,6 +55,7 @@ class LapostaConnector extends Connector
 
         return VueComponent::render('laposta-connector', [
             ...$this->blueprintProps(),
+            'labels' => __('statamic-laposta::messages'),
             'lists' => $lists,
             'options' => $this->formOptions(),
             'fieldsUrl' => cp_route('forms.connect.laposta.fields', [$this->form()->handle(), 'LIST_ID']),
@@ -85,16 +89,16 @@ class LapostaConnector extends Connector
                     }
 
                     if (! isset($mapping['email'])) {
-                        return $fail('Koppel het e-mailadres.');
+                        return $fail(__('statamic-laposta::messages.email'));
                     }
 
                     if (array_diff(array_keys($mapping), array_column($fields, 'key'))) {
-                        return $fail('Controleer de koppelingen voor deze lijst.');
+                        return $fail(__('statamic-laposta::messages.mapping'));
                     }
 
                     foreach ($fields as $field) {
                         if ($field['required'] && blank($mapping[$field['key']] ?? null)) {
-                            $fail('Koppel het verplichte veld '.$field['label'].'.');
+                            $fail(__('statamic-laposta::messages.required', ['field' => $field['label']]));
                         }
                     }
                 }];
